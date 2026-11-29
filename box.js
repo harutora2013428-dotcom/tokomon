@@ -899,7 +899,7 @@ document.getElementById("saveRenameButton").onclick = () => {
 
     if (!data) return;
 
-    data.nickname = renameInput.value.trim();
+    data.nickname = renameInput.value.trim().slice(0, 12);
 
     saveBox();
     renderBox();
@@ -913,9 +913,6 @@ document.getElementById("saveRenameButton").onclick = () => {
 
     renameModal.style.display = "none";
     boxMenuModal.style.display = "block";
-
-
-  data.nickname = renameInput.value.trim().slice(0, 12);
 };
 
 // キャンセル
@@ -1098,6 +1095,7 @@ document.getElementById("deleteButton").onclick = () => {
 
         deleteConfirmWarning.innerHTML =
             "このキャラクターは構築に入っています。<br>" +
+            "削除すると構築からも外れます。<br>" +
             "この操作は取り消せません。";
 
     } else {
@@ -1126,14 +1124,12 @@ document.getElementById("confirmDeleteButton").onclick = () => {
 
     if (index === -1) return;
 
-        // =========================
-    // 構築に登録されているか確認
+    // =========================
+    // 構築からも外す
     // =========================
 
     const partyCount =
         Number(localStorage.getItem("partyCount")) || 10;
-
-    const registeredParties = [];
 
     for (let i = 1; i <= partyCount; i++) {
 
@@ -1141,32 +1137,37 @@ document.getElementById("confirmDeleteButton").onclick = () => {
 
         if (!savedParty) continue;
 
-        const party = JSON.parse(savedParty);
+        let party;
 
-        if (!Array.isArray(party.members)) continue;
-
-        const isRegistered = party.members.some(member =>
-            member &&
-            member.boxId != null &&
-            String(member.boxId) === String(deletedBoxId)
-        );
-
-        if (isRegistered) {
-            registeredParties.push(
-                party.name?.trim() || `構築${i}`
-            );
+        try {
+            party = JSON.parse(savedParty);
+        } catch (error) {
+            continue;
         }
 
-    }
+        if (!party || !Array.isArray(party.members)) continue;
 
-    // 登録されている場合は削除を中止
-    if (registeredParties.length > 0) {
+        let changed = false;
 
-        alert(
-            "このキャラクターは構築に登録されています。\n\n" +
-            registeredParties.join("\n") +
-            "\n\n先に構築から外してください。"
-        );
+        party.members = party.members.map(member => {
+
+            if (
+                member &&
+                member.boxId != null &&
+                String(member.boxId) === String(deletedBoxId)
+            ) {
+                changed = true;
+                return null;
+            }
+
+            return member;
+
+        });
+
+        if (changed) {
+            localStorage.setItem(`party${i}`, JSON.stringify(party));
+        }
+
     }
 
     // BOXから削除

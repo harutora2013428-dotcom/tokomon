@@ -100,50 +100,20 @@
 <footer>
 </footer>
 
-<div class="random-box">
+<div class="random-box" id="randomBox">
 
-    <button id="randomGenerateButton">
-        ランダム生成
-    </button>
+    <div class="rg-top">
+        <button id="randomHistoryButton" class="rg-top-button" type="button">履歴</button>
+        <button id="randomAddBoxButton" class="rg-top-button rg-add-box" type="button">BOXに追加</button>
+    </div>
 
-    <div id="randomResult" style="display:none;">
+    <div id="randomResult"></div>
 
-        <div class="randomCharacterCard">
-            キャラクター
-        </div>
+    <div id="randomStrip" class="rg-strip"></div>
 
-        <div class="randomGrid">
-
-            <div class="randomStatusCard">
-
-                <h3>📊 ステータス</h3>
-
-            </div>
-
-            <div class="randomRight">
-
-                <div class="randomMoveCard">
-
-                    <h3>⚔ 技</h3>
-
-                </div>
-
-                <div class="randomAbilityCard">
-
-                    <h3>特性</h3>
-
-                </div>
-
-                <div class="randomItemCard">
-
-                    <h3>持ち物</h3>
-
-                </div>
-
-            </div>
-
-        </div>
-
+    <div class="rg-actions">
+        <button id="randomGenerateButton" type="button">1回</button>
+        <button id="randomGenerate10Button" type="button">10連</button>
     </div>
 
 </div>

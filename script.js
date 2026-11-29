@@ -2294,36 +2294,285 @@ function generateItem(randomMoves){
     ];
 }
 
+// ======================
+// ランダム生成
+// ======================
+
 const randomButton = document.getElementById("randomGenerateButton");
 const randomResult = document.getElementById("randomResult");
 
+// ランダム生成の部品があるページ（ホーム）だけで動かす
+if (randomButton && randomResult) {
+
+const random10Button = document.getElementById("randomGenerate10Button");
+const randomStrip = document.getElementById("randomStrip");
+const historyButton = document.getElementById("randomHistoryButton");
+const addBoxButton = document.getElementById("randomAddBoxButton");
 
 const randomHistoryKey = "randomGenerateHistory";
+const RANDOM_HISTORY_MAX = 30;
+
+const randomStatList = [
+    ["hp", "HP", "statHP"],
+    ["attack", "攻撃", "statAtk"],
+    ["defense", "防御", "statDef"],
+    ["spAttack", "特攻", "statSpAtk"],
+    ["spDefense", "特防", "statSpDef"],
+    ["speed", "速度", "statSpe"]
+];
+
+// 今回の結果（1回なら1体、10連なら10体）
+let currentRandomBuilds = [];
 
 // 現在表示しているランダム生成データ
 let displayedRandomBuild = null;
 
-// 履歴ボタンを作成
-const historyButton = document.createElement("button");
-historyButton.id = "randomHistoryButton";
-historyButton.textContent = "履歴";
-
-
-if (randomButton) {
-    const buttonRow = document.createElement("div");
-    buttonRow.id = "randomButtonRow";
-
-    randomButton.parentNode.insertBefore(
-        buttonRow,
-        randomButton
-    );
-
-    buttonRow.appendChild(historyButton);
-    buttonRow.appendChild(randomButton);
+function escapeRandomText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
 
+function findRandomMove(id) {
+    return moves.find(m => String(m.id) === String(id)) || null;
+}
 
-// モーダルを作成
+// 1体分のデータを作る
+function createRandomBuild() {
+
+    const character = characters[
+        Math.floor(Math.random() * characters.length)
+    ];
+
+    const evs = generateEVs();
+    const randomMoves = generateMoves(character);
+    const item = generateItem(randomMoves);
+    const ability = generateAbility(character);
+    const teraType =
+        allTypes[Math.floor(Math.random() * allTypes.length)];
+
+    return {
+        buildId: Date.now() + Math.random(),
+        characterId: character.id,
+        moves: [...randomMoves],
+        ability: ability?.name || null,
+        item: item?.name || null,
+        trainingPoints: { ...evs },
+        teraType
+    };
+}
+
+// 画面に表示する
+function renderRandomBuild(build) {
+
+    const character = characters.find(c => c.id === build?.characterId);
+
+    if (!character) {
+        randomResult.innerHTML =
+            `<div class="card rg-empty">データを表示できませんでした。</div>`;
+        displayedRandomBuild = null;
+        updateAddBoxButton();
+        return;
+    }
+
+    displayedRandomBuild = build;
+
+    const points = build.trainingPoints || {};
+    const ability = abilities.find(a => a.name === build.ability);
+    const item = items.find(i => i.name === build.item);
+    const iconPath = character.images?.icon || "images/noimage.png";
+
+    const statusHTML = randomStatList.map(([key, label, color]) => {
+        const point = Number(points[key]) || 0;
+        const value = (character.status[key] ?? 0) + point * 5;
+
+        return `
+            <div class="rg-stat ${color}">
+                <span class="rg-stat-name">${label}</span>
+                <span class="rg-stat-value">${value}</span>
+                <span class="rg-stat-point">${point ? `+${point}` : ""}</span>
+            </div>
+        `;
+    }).join("");
+
+    const movesHTML = (build.moves || []).map(id => {
+        const move = findRandomMove(id);
+        if (!move) return "";
+
+        return `
+            <div class="rg-move">
+                <div class="rg-move-tags">
+                    ${createTypeBadges(move.type)}
+                    <span class="rg-move-category">${escapeRandomText(move.category)}</span>
+                </div>
+                <div class="rg-move-name">${escapeRandomText(move.name)}</div>
+            </div>
+        `;
+    }).join("");
+
+    randomResult.innerHTML = `
+        <div class="rg-row">
+
+            <div class="card rg-card rg-character">
+                <img class="rg-character-icon"
+                     src="${escapeRandomText(iconPath)}"
+                     alt=""
+                     onerror="this.src='images/noimage.png'">
+                <div class="rg-character-no">
+                    No.${String(character.id).padStart(3, "0")}
+                </div>
+                <div class="rg-character-name">
+                    ${escapeRandomText(character.name)}
+                </div>
+            </div>
+
+            <div class="card rg-card rg-status">
+                <h3>ステータス</h3>
+                <div class="rg-stat-list">${statusHTML}</div>
+                <div class="rg-attributes">
+                    ${createTypeBadges(character.attribute)}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rg-row">
+
+            <div class="card rg-card rg-moves">
+                <h3>技</h3>
+                ${movesHTML}
+            </div>
+
+            <div class="card rg-card rg-ability">
+                <h3>特性</h3>
+                <div class="rg-ability-name">
+                    ${escapeRandomText(build.ability || "なし")}
+                </div>
+                <div class="rg-ability-effect">
+                    ${ability ? ability.effect : ""}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card rg-bar">
+
+            <div class="rg-bar-item">
+                <span class="rg-bar-label">持ち物</span>
+                ${build.item ? `
+                    <img class="rg-item-icon"
+                         src="images/items/とこモン${escapeRandomText(build.item)}.png"
+                         alt=""
+                         onerror="this.remove()">
+                    <span class="rg-item-name"
+                          title="${escapeRandomText(item?.effect?.trim() || "")}">
+                        ${escapeRandomText(build.item)}
+                    </span>
+                ` : `<span class="rg-item-name">なし</span>`}
+            </div>
+
+            <div class="rg-bar-tera">
+                <span class="rg-bar-label">テラスタイプ</span>
+                ${build.teraType ? createTypeBadges(build.teraType) : "なし"}
+            </div>
+
+        </div>
+    `;
+
+    updateStripSelection();
+    updateAddBoxButton();
+}
+
+// 下の一覧（今回の結果）
+function renderRandomStrip() {
+
+    randomStrip.innerHTML = currentRandomBuilds.map((build, index) => {
+
+        const character = characters.find(c => c.id === build.characterId);
+        const icon = character?.images?.icon || "images/noimage.png";
+
+        return `
+            <button class="rg-strip-item" type="button" data-index="${index}">
+                <img src="${escapeRandomText(icon)}"
+                     alt=""
+                     onerror="this.src='images/noimage.png'">
+                <span>${escapeRandomText(character?.name || "")}</span>
+            </button>
+        `;
+    }).join("");
+
+}
+
+function updateStripSelection() {
+    randomStrip.querySelectorAll(".rg-strip-item").forEach(button => {
+        const build = currentRandomBuilds[Number(button.dataset.index)];
+        button.classList.toggle("selected", build === displayedRandomBuild);
+    });
+}
+
+randomStrip.addEventListener("click", event => {
+    const button = event.target.closest(".rg-strip-item");
+    if (!button) return;
+
+    const build = currentRandomBuilds[Number(button.dataset.index)];
+    if (build) renderRandomBuild(build);
+});
+
+// 履歴
+function loadRandomHistory() {
+    try {
+        const history = JSON.parse(localStorage.getItem(randomHistoryKey) || "[]");
+        return Array.isArray(history) ? history : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveRandomHistory(builds) {
+
+    const history = loadRandomHistory();
+
+    // 新しいものを先頭に追加
+    const entries = builds.map(build => {
+        const character = characters.find(c => c.id === build.characterId);
+        return {
+            name: character?.name || "",
+            id: build.characterId,
+            build,
+            date: new Date().toLocaleString("ja-JP")
+        };
+    }).reverse();
+
+    history.unshift(...entries);
+    history.splice(RANDOM_HISTORY_MAX);
+
+    localStorage.setItem(randomHistoryKey, JSON.stringify(history));
+}
+
+// 生成（1回・10連）
+function generateRandom(count, saveHistory = true) {
+
+    currentRandomBuilds = Array.from({ length: count }, createRandomBuild);
+
+    if (saveHistory) {
+        saveRandomHistory(currentRandomBuilds);
+    }
+
+    renderRandomStrip();
+    renderRandomBuild(currentRandomBuilds[0]);
+}
+
+randomButton.addEventListener("click", () => generateRandom(1));
+
+if (random10Button) {
+    random10Button.addEventListener("click", () => generateRandom(10));
+}
+
+// 履歴モーダル
 const historyModal = document.createElement("div");
 historyModal.id = "randomHistoryModal";
 historyModal.innerHTML = `
@@ -2331,23 +2580,20 @@ historyModal.innerHTML = `
     <div class="random-history-dialog">
         <div class="random-history-header">
             <h2>ランダム生成履歴</h2>
-            <button id="closeRandomHistory">✕</button>
+            <button id="closeRandomHistory" type="button">✕</button>
         </div>
         <p id="randomHistoryCount"></p>
         <div id="randomHistoryList"></div>
     </div>
 `;
-
 document.body.appendChild(historyModal);
 
-// 履歴を表示
 function renderRandomHistory() {
-    const history = JSON.parse(
-        localStorage.getItem(randomHistoryKey) || "[]"
-    );
+
+    const history = loadRandomHistory();
 
     document.getElementById("randomHistoryCount").textContent =
-        `${history.length}/10件`;
+        `${history.length}/${RANDOM_HISTORY_MAX}件`;
 
     const list = document.getElementById("randomHistoryList");
 
@@ -2358,48 +2604,41 @@ function renderRandomHistory() {
 
     list.innerHTML = history.map((item, index) => `
         <div class="random-history-row">
-            <button class="random-history-open"
-                data-index="${index}">
-                <span>${index + 1}. ${item.name}</span>
-                <small>No.${String(item.id).padStart(3, "0")}</small>
+            <button class="random-history-open" type="button"
+                data-index="${index}" ${item.build ? "" : "disabled"}>
+                <span>${index + 1}. ${escapeRandomText(item.name)}</span>
+                <small>No.${String(item.id).padStart(3, "0")}${item.build ? "" : "（表示できない古い履歴）"}</small>
             </button>
-            <button class="random-history-delete"
+            <button class="random-history-delete" type="button"
                 data-index="${index}">削除</button>
         </div>
     `).join("");
 }
 
-
- // モーダルを開く
-historyButton.addEventListener("click", () => {
+function openRandomHistory() {
     renderRandomHistory();
 
-    // 現在のスクロール位置を保存
     historyModal.dataset.scrollY = window.scrollY;
-
-    // 背景ページのスクロールを禁止
     document.body.style.position = "fixed";
-    document.body.style.top =
-        `-${historyModal.dataset.scrollY}px`;
+    document.body.style.top = `-${historyModal.dataset.scrollY}px`;
     document.body.style.width = "100%";
 
     historyModal.classList.add("show");
-});
+}
 
-// モーダルを閉じる
 function closeRandomHistory() {
     historyModal.classList.remove("show");
 
-    // 背景ページのスクロールを復元
     const scrollY = Number(historyModal.dataset.scrollY || 0);
-
     document.body.style.position = "";
     document.body.style.top = "";
     document.body.style.width = "";
-
     window.scrollTo(0, scrollY);
 }
 
+if (historyButton) {
+    historyButton.addEventListener("click", openRandomHistory);
+}
 
 document.getElementById("closeRandomHistory")
     .addEventListener("click", closeRandomHistory);
@@ -2407,324 +2646,102 @@ document.getElementById("closeRandomHistory")
 historyModal.querySelector(".random-history-backdrop")
     .addEventListener("click", closeRandomHistory);
 
-// 履歴を選択・削除
 historyModal.addEventListener("click", event => {
+
     const openButton = event.target.closest(".random-history-open");
     const deleteButton = event.target.closest(".random-history-delete");
 
-    const history = JSON.parse(
-        localStorage.getItem(randomHistoryKey) || "[]"
-    );
+    const history = loadRandomHistory();
 
     if (openButton) {
         const item = history[Number(openButton.dataset.index)];
-        if (!item) return;
+        if (!item?.build) return;
 
-        randomResult.innerHTML = item.html;
-      displayedRandomBuild = item.build || null;
-        randomResult.style.display = "block";
+        currentRandomBuilds = [item.build];
+        renderRandomStrip();
+        renderRandomBuild(item.build);
         closeRandomHistory();
-
-        
     }
 
     if (deleteButton) {
         history.splice(Number(deleteButton.dataset.index), 1);
-
-        localStorage.setItem(
-            randomHistoryKey,
-            JSON.stringify(history)
-        );
-
+        localStorage.setItem(randomHistoryKey, JSON.stringify(history));
         renderRandomHistory();
     }
 });
 
-    
+// =========================
+// BOXに追加
+// =========================
 
-
-if (randomButton && randomResult) {
-
-    randomButton.addEventListener("click", function () {
-
-    this.style.background = "#b71c1c";
-    
-    const randomCharacter = characters[
-    Math.floor(Math.random() * characters.length)
-];
-
-const evs = generateEVs();
-
-const statusHTML = `
-<div class="randomStat statHP">
-<span>HP</span>
-<span>${randomCharacter.status.hp + evs.hp * 5}</span>
-<span>(+${evs.hp})</span>
-</div>
-
-<div class="randomStat statAtk">
-<span>攻撃</span>
-<span>${randomCharacter.status.attack + evs.attack * 5}</span>
-<span>(+${evs.attack})</span>
-</div>
-
-<div class="randomStat statDef">
-<span>防御</span>
-<span>${randomCharacter.status.defense + evs.defense * 5}</span>
-<span>(+${evs.defense})</span>
-</div>
-
-<div class="randomStat statSpAtk">
-<span>特攻</span>
-<span>${randomCharacter.status.spAttack + evs.spAttack * 5}</span>
-<span>(+${evs.spAttack})</span>
-</div>
-
-<div class="randomStat statSpDef">
-<span>特防</span>
-<span>${randomCharacter.status.spDefense + evs.spDefense * 5}</span>
-<span>(+${evs.spDefense})</span>
-</div>
-
-<div class="randomStat statSpe">
-<span>速度</span>
-<span>${randomCharacter.status.speed + evs.speed * 5}</span>
-<span>(+${evs.speed})</span>
-</div>
-`;
-
-const randomMoves = generateMoves(randomCharacter);
-
-const randomItem = generateItem(randomMoves);
-
-// 特性をランダムで1つ選ぶ
-const randomAbility = generateAbility(randomCharacter);
-
-      // テラスタイプを18属性からランダムに選ぶ
-const randomTeraType =
-    allTypes[Math.floor(Math.random() * allTypes.length)];
-
-// BOXに保存するデータ
-displayedRandomBuild = {
-    buildId: Date.now(),
-    characterId: randomCharacter.id,
-    moves: [...randomMoves],
-    ability: randomAbility?.name || null,
-    item: randomItem?.name || null,
-    trainingPoints: { ...evs },
-    teraType: randomTeraType
-};
-
-randomResult.innerHTML = `
-<div class="card randomCharacterCard">
-
-    <div class="randomNameRow">
-        <h2>${randomCharacter.name}</h2>
-        <span>No.${String(randomCharacter.id).padStart(3,"0")}</span>
-    </div>
-
-    <div>
-        ${createTypeBadges(randomCharacter.attribute)}
-    </div>
-
-        <div class="random-tera-type">
-        テラスタイプ：
-        ${createTypeBadges(randomTeraType)}
-    </div>
-
-</div>
-
-<div class="randomBuild">
-
-    <div class="buildTop">
-
-        <div class="buildLeft">
-
-            <div class="card miniCard">
-                <h3>ステータス</h3>
-
-                <div id="randomStatus">
-                    ${statusHTML}
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="buildRight">
-
-            <div class="card miniCard">
-                <h3>技</h3>
-
-                ${randomMoves.map(id => {
-                    const move = moves.find(m => m.id === id);
-
-                    return `
-<div class="randomMoveCard">
-
-    <div class="randomMoveTags">
-        ${createTypeBadges(move.type)}
-        <span class="move-category">${move.category}</span>
-    </div>
-
-    <div class="randomMoveName">
-        ${move.name}
-    </div>
-
-</div>
-`;
-                }).join("")}
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="buildBottom">
-
-<div class="card miniCard">
-
-    <div class="randomAbilityName">
-        ${randomAbility.name}
-    </div>
-
-    <div class="randomAbilityEffect">
-        ${randomAbility.effect}
-    </div>
-
-</div>
-
-<div class="card miniCard">
-
-    <div class="randomItemName">
-        ${randomItem.name}
-    </div>
-
-    <div class="randomItemEffect">
-        ${randomItem.effect}
-    </div>
-
-</div>
-
-    </div>
-
-</div>
-
-<button class="random-add-box-button" type="button">
-    BOXに追加
-</button>
-
-</div>
-`;
-
-      
- // 生成結果を履歴に保存
-const history = JSON.parse(
-    localStorage.getItem(randomHistoryKey) || "[]"
-);
-
-history.unshift({
-    name: randomCharacter.name,
-    id: randomCharacter.id,
-    html: randomResult.innerHTML,
-    build: displayedRandomBuild,
-    date: new Date().toLocaleString("ja-JP")
-});
-
-// 最大10件まで保存
-history.splice(10);
-
-localStorage.setItem(
-    randomHistoryKey,
-    JSON.stringify(history)
-);
-
-
-randomResult.style.display = "block";
-
-    setTimeout(() => {
-        this.style.background = "#d32f2f";
-    }, 100);
-
-});
-
+function loadBoxForRandom() {
+    try {
+        const box = JSON.parse(localStorage.getItem("box") || "[]");
+        return Array.isArray(box) ? box : [];
+    } catch (error) {
+        return [];
+    }
 }
 
-// =========================
-// ランダム生成からBOXに追加
-// =========================
+function updateAddBoxButton() {
 
-randomResult.addEventListener("click", event => {
+    if (!addBoxButton) return;
 
-    const button = event.target.closest(".random-add-box-button");
+    const added = displayedRandomBuild &&
+        loadBoxForRandom().some(data =>
+            data.randomGeneratedId === displayedRandomBuild.buildId
+        );
 
-    if (!button) return;
+    addBoxButton.disabled = !displayedRandomBuild || added;
+    addBoxButton.textContent = added ? "追加済み" : "BOXに追加";
+}
 
-    if (!displayedRandomBuild) {
-        alert("この履歴には追加できるデータがありません。");
-        return;
-    }
+if (addBoxButton) {
 
-    const box = JSON.parse(
-        localStorage.getItem("box") || "[]"
-    );
+    addBoxButton.addEventListener("click", () => {
 
-    // 二重追加を防止
-    if (box.some(data =>
-        data.randomGeneratedId === displayedRandomBuild.buildId
-    )) {
-        alert("このキャラクターは既にBOXに追加されています。");
-        return;
-    }
+        if (!displayedRandomBuild) return;
 
-    const newCharacter = {
+        const box = loadBoxForRandom();
 
-        id: Date.now(),
+        if (box.some(data =>
+            data.randomGeneratedId === displayedRandomBuild.buildId
+        )) {
+            updateAddBoxButton();
+            return;
+        }
 
-        characterId: displayedRandomBuild.characterId,
+        box.push({
+            id: Date.now(),
+            characterId: displayedRandomBuild.characterId,
+            nickname: "",
+            moves: [...displayedRandomBuild.moves],
+            ability: displayedRandomBuild.ability,
+            item: displayedRandomBuild.item,
+            trainingPoints: { ...displayedRandomBuild.trainingPoints },
+            teraType: displayedRandomBuild.teraType,
+            crystal: {
+                hp: 0,
+                attack: 0,
+                defense: 0,
+                spAttack: 0,
+                spDefense: 0,
+                speed: 0
+            },
+            favorite: false,
+            tags: [],
+            randomGenerated: true,
+            randomGeneratedId: displayedRandomBuild.buildId
+        });
 
-        nickname: "",
+        localStorage.setItem("box", JSON.stringify(box));
 
-        moves: [...displayedRandomBuild.moves],
+        updateAddBoxButton();
+        alert("BOXに追加しました！");
+    });
+}
 
-        ability: displayedRandomBuild.ability,
+// サイトを開いたときに1体生成しておく（履歴には残さない）
+generateRandom(1, false);
 
-        item: displayedRandomBuild.item,
-
-        trainingPoints: {
-            ...displayedRandomBuild.trainingPoints
-        },
-
-        teraType: displayedRandomBuild.teraType,
-
-        crystal: {
-            hp: 0,
-            attack: 0,
-            defense: 0,
-            spAttack: 0,
-            spDefense: 0,
-            speed: 0
-        },
-
-        favorite: false,
-
-        tags: [],
-
-        // ランダム生成から追加された個体
-        randomGenerated: true,
-
-        randomGeneratedId: displayedRandomBuild.buildId
-
-    };
-
-    box.push(newCharacter);
-
-    localStorage.setItem("box", JSON.stringify(box));
-
-    button.textContent = "追加済み";
-    button.disabled = true;
-
-    alert("BOXに追加しました！");
-
-});
+} // ランダム生成ここまで
