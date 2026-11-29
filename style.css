@@ -4788,3 +4788,10 @@ body:has(.party-header) .party-header .back-button {
     text-align: center;
     color: #666;
 }
+
+/* ランダム生成をコンテナ内（メニューの上）に置く */
+.container .random-box {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 15px;
+}

@@ -1179,6 +1179,9 @@ document.getElementById("confirmDeleteButton").onclick = () => {
     deleteConfirmModal.style.display = "none";
     boxMenuModal.style.display = "none";
 
+    // 画面のスクロール禁止を解除する
+    document.body.classList.remove("modal-open");
+
     selectedBoxId = null;
 
 };
