@@ -4486,7 +4486,8 @@ body:has(.party-header) .party-header .back-button {
 
 #detail {
   max-width: 100%;
-  overflow-x: auto;
+  /* 横スクロール用の切り取りをやめる（虹・幻などの光が四角く切れてしまうため） */
+  overflow-x: visible;
 }
 
 #detail img,
