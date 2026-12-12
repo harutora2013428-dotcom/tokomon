@@ -4486,7 +4486,7 @@ body:has(.party-header) .party-header .back-button {
 
 #detail {
   max-width: 100%;
-  overflow-x: auto;
+    overflow-x: visible;
 }
 
 #detail img,
