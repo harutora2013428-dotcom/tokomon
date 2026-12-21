@@ -216,14 +216,14 @@ effect:"風属性の技をZ技に変化させる。"
 
 {
 id:106,
-name:"ブラッドZ",
-kana:"ぶらっどぜっと",
+name:"血Z",
+kana:"ちぜっと",
 type:"共通",
 category:"Zクリスタル",
 condition:{
-    zType:"ブラッド"
+    zType:"血"
 },
-effect:"ブラッド属性の技をZ技に変化させる。"
+effect:"血属性の技をZ技に変化させる。"
 },
 
 {
@@ -252,14 +252,14 @@ effect:"月属性の技をZ技に変化させる。"
 
 {
 id:109,
-name:"ゴーストZ",
-kana:"ごーすとぜっと",
+name:"霊Z",
+kana:"れいぜっと",
 type:"共通",
 category:"Zクリスタル",
 condition:{
-    zType:"ゴースト"
+    zType:"霊"
 },
-effect:"ゴースト属性の技をZ技に変化させる。"
+effect:"霊属性の技をZ技に変化させる。"
 },
 
 {

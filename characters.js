@@ -299,7 +299,7 @@ images: {
     403, // エアスラッシュ
     425, // 追い風
 
-    // ブラッド技
+    // 血技
     452, // 裂傷
 
     // 氷技
@@ -398,7 +398,7 @@ kana:"まるのうちえっくすぶい",
     self: "images/characters/XV/self.png",
     enemy: "images/characters/XV/enemy.png"
 },
-    attribute:["ブラッド"],
+    attribute:["血"],
 
     status:{
         hp:182,
@@ -534,7 +534,7 @@ kana:"まるのうちえっくすぶい",
         375, // アクアリング
         376, // 命の雫
 
-        // ゴースト技
+        // 霊技
         603, // 祟り目
         604, // シャドーボール
         625, // 呪い
@@ -575,7 +575,7 @@ kana:"まるのうちえっくすぶい",
     self: "images/characters/NI/self.png",
     enemy: "images/characters/NI/enemy.png"
 },
-    attribute:["ブラッド"],
+    attribute:["血"],
 
     status:{
         hp:188,
@@ -817,7 +817,7 @@ kana:"まるのうちえっくすぶい",
         enemy:"images/characters/skyliner/enemy.png"
     },
 
-    attribute:["ゴースト"],
+    attribute:["霊"],
 
     status:{
         hp:155,
@@ -1060,7 +1060,7 @@ kana:"まるのうちえっくすぶい",
     self: "images/characters/nanbu/self.png",
     enemy: "images/characters/nanbu/enemy.png"
 },
-    attribute:["ゴースト"],
+    attribute:["霊"],
 
     status:{
         hp:140,
@@ -1393,14 +1393,14 @@ kana:"おとこみらー",
         401, // アクロバット
         403, // エアカッター
 
-        // ブラッド技
+        // 血技
         452, // 裂傷
 
         // 月技
         501, // 月華一閃
         502, // ムーンスラッシュ
 
-        // ゴースト技
+        // 霊技
         602, // お墓参り
         603, // 祟り目
 
@@ -1482,14 +1482,14 @@ images: {
         401, // アクロバット
         403, // エアスラッシュ
 
-        // ブラッド技
+        // 血技
         452, // 裂傷
 
         // 月技
         501, // 月華一閃
         502, // ムーンスラッシュ
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
 
         // 聖技
@@ -1584,7 +1584,7 @@ images: {
         401, // アクロバット
         402, // ダブルウィンド
 
-        // ゴースト技
+        // 霊技
         603, // 祟り目
         604, // シャドーボール
         625, // 呪い
@@ -1686,7 +1686,7 @@ images: {
     self: "images/characters/XV-mirror/self.png",
     enemy: "images/characters/XV-mirror/enemy.png"
 },
-    attribute: ["ブラッド", "風"],
+    attribute: ["血", "風"],
 
     status: {
         hp: 178,
@@ -1798,7 +1798,7 @@ images: {
         232, // 指を振る
         233, // バトンタッチ
 
-        // ブラッド技
+        // 血技
         453, // ブラッドムーン
         454, // ブラッドウェーブ
         476, // 命血
@@ -1808,7 +1808,7 @@ images: {
         525, // 月の光
         527, // 威光
 
-        // ゴースト技
+        // 霊技
         603, // 祟り目
         604, // シャドーボール
         625, // 呪い
@@ -1846,7 +1846,7 @@ images: {
     self: "images/characters/NI-mirror/self.png",
     enemy: "images/characters/NI-mirror/enemy.png"
 },
-    attribute: ["ブラッド", "鋼"],
+    attribute: ["血", "鋼"],
 
     status: {
         hp: 155,
@@ -1885,7 +1885,7 @@ images: {
         403, // エアスラッシュ
         404, // エアカッター
 
-        // ブラッド技
+        // 血技
         451, // 吸血
         452, // 裂傷
         453, // ブラッドムーン
@@ -1894,7 +1894,7 @@ images: {
         476, // 命血
         527, // 威光
 
-        // ゴースト技
+        // 霊技
         625, // 呪い
         626, // 道連れ
 
@@ -2118,13 +2118,13 @@ images: {
         425, // 追い風
         426, // 安らぎの風
 
-        // ブラッド技
+        // 血技
         452, // 裂傷
 
         // 月技
         501, // 月華一閃
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
 
         // 聖技
@@ -2189,13 +2189,13 @@ images: {
         403, // エアスラッシュ
         404, // エアカッター
 
-        // ブラッド技
+        // 血技
         452, // 裂傷
 
         // 月技
         502, // ムーンスラッシュ
 
-        // ゴースト技
+        // 霊技
         625, // 呪い
 
         // 闇技
@@ -2313,7 +2313,7 @@ images: {
     id: 28,
     name: "南武・ミラー",
     kana: "なんぶ・みらー",
-    attribute: ["ゴースト", "雷"],
+    attribute: ["霊", "雷"],
 images: {
     icon: "images/characters/nanbu-mirror/icon.png",
     self: "images/characters/nanbu-mirror/self.png",
@@ -2385,7 +2385,7 @@ images: {
     self: "images/characters/kamome-mirrorS/self.png",
     enemy: "images/characters/kamome-mirrorS/enemy.png"
 },
-    attribute: ["月", "ゴースト"],
+    attribute: ["月", "霊"],
 
     // 新月形態
     status: {
@@ -2400,7 +2400,7 @@ images: {
     forms: [
         {
             name: "かもめ・ミラー(月魄形態)",
-            attribute: ["月", "ゴースト"],
+            attribute: ["月", "霊"],
 images: {
     icon: "images/characters/kamome-mirrorG/icon.png",
     self: "images/characters/kamome-mirrorG/self.png",
@@ -2439,7 +2439,7 @@ images: {
                 // 雷技
                 303, // 10万ボルト
 
-                // ブラッド技
+                // 血技
                 453, // ブラッドムーン
 
                 // 月技
@@ -2450,7 +2450,7 @@ images: {
                 526, // 月華の舞
                 527, // 威光
 
-                // ゴースト技
+                // 霊技
                 601, // 影打ち
                 603, // 祟り目
                 604, // シャドーボール
@@ -2505,7 +2505,7 @@ images: {
         // 雷技
         303, // 10万ボルト
 
-        // ブラッド技
+        // 血技
         453, // ブラッドムーン
 
         // 月技
@@ -2516,7 +2516,7 @@ images: {
         526, // 月華の舞
         527, // 威光
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
         603, // 祟り目
         604, // シャドーボール
@@ -2589,7 +2589,7 @@ images: {
         // 風技
         403, // エアスラッシュ
 
-        // ブラッド技
+        // 血技
         452, // 裂傷
 
         // 聖技
@@ -2677,7 +2677,7 @@ images: {
     id:34,
     name:"東西ソウル",
     kana:"とうざいそうる",
-    attribute:["虹","ブラッド"],
+    attribute:["虹","血"],
 images: {
     icon: "images/characters/touzai-soul/icon.png",
     self: "images/characters/touzai-soul/self.png",
@@ -2749,14 +2749,14 @@ images: {
         // 月技
         502, // ムーンスラッシュ
 
-        // ブラッド技
+        // 血技
         451, // 吸血
         452, // 裂傷
         454, // ブラッドウェーブ
         475, // 力を吸い取る
         476, // 命血
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
         625, // 呪い
         626, // 道連れ
@@ -2791,7 +2791,7 @@ images: {
     self: "images/characters/touzai-soulC/self.png",
     enemy: "images/characters/touzai-soulC/enemy.png"
 },
-            attribute:["ブラッド"],
+            attribute:["血"],
             status:{
                 hp:136,
                 attack:220,
@@ -2840,14 +2840,14 @@ images: {
         // 月技
         502, // ムーンスラッシュ
 
-        // ブラッド技
+        // 血技
         451, // 吸血
         452, // 裂傷
         454, // ブラッドウェーブ
         475, // 力を吸い取る
         476, // 命血
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
         625, // 呪い
         626, // 道連れ
@@ -2922,14 +2922,14 @@ images: {
         // 月技
         502, // ムーンスラッシュ
 
-        // ブラッド技
+        // 血技
         451, // 吸血
         452, // 裂傷
         454, // ブラッドウェーブ
         475, // 力を吸い取る
         476, // 命血
 
-        // ゴースト技
+        // 霊技
         601, // 影打ち
         625, // 呪い
         626, // 道連れ
@@ -2961,3 +2961,78 @@ images: {
 
 
 ];
+
+// =========================
+// 属性名の変更に合わせて、保存データを書き換える
+// （ブラッド → 血、ゴースト → 霊、ブラッドZ → 血Z、ゴーストZ → 霊Z）
+// =========================
+(function migrateAttributeNames() {
+    const renamed = { "ブラッド": "血", "ゴースト": "霊" };
+    const renamedItems = { "ブラッドZ": "血Z", "ゴーストZ": "霊Z" };
+
+    function fix(key, update) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "null");
+            if (!Array.isArray(data)) return;
+            let changed = false;
+            data.forEach(entry => {
+                if (entry && update(entry)) changed = true;
+            });
+            if (changed) localStorage.setItem(key, JSON.stringify(data));
+        } catch (error) {
+            // 読み込めない場合は何もしない
+        }
+    }
+
+    // BOXのテラスタイプ
+    fix("box", entry => {
+        if (renamed[entry.teraType]) {
+            entry.teraType = renamed[entry.teraType];
+            return true;
+        }
+        return false;
+    });
+
+    // ランダム生成履歴のテラスタイプ・持ち物
+    fix("randomGenerateHistory", entry => {
+        let changed = false;
+        if (entry.build && renamed[entry.build.teraType]) {
+            entry.build.teraType = renamed[entry.build.teraType];
+            changed = true;
+        }
+        if (entry.build && renamedItems[entry.build.item]) {
+            entry.build.item = renamedItems[entry.build.item];
+            changed = true;
+        }
+        return changed;
+    });
+
+    // BOXの持ち物
+    fix("box", entry => {
+        if (renamedItems[entry.item]) {
+            entry.item = renamedItems[entry.item];
+            return true;
+        }
+        return false;
+    });
+
+    // 構築に保存されている持ち物
+    const partyCount = Number(localStorage.getItem("partyCount")) || 10;
+
+    for (let i = 1; i <= partyCount; i++) {
+        try {
+            const party = JSON.parse(localStorage.getItem(`party${i}`) || "null");
+            if (!party || !Array.isArray(party.members)) continue;
+            let changed = false;
+            party.members.forEach(member => {
+                if (member && renamedItems[member.item]) {
+                    member.item = renamedItems[member.item];
+                    changed = true;
+                }
+            });
+            if (changed) localStorage.setItem(`party${i}`, JSON.stringify(party));
+        } catch (error) {
+            // 読み込めない場合は何もしない
+        }
+    }
+})();

@@ -89,7 +89,7 @@
     border:1px solid #d5dde3;
 }
 
-.attribute-ブラッド{
+.attribute-血{
     background:linear-gradient(135deg,#180000,#5c0000,#c00000);
     color:#ffe6e6;
     border:1px solid #ff4d4d;
@@ -102,7 +102,7 @@
     border: 1px solid #B8860B;
 }
 
-.attribute-ゴースト{
+.attribute-霊{
     background:linear-gradient(135deg,#1a1a2e,#4a148c,#673ab7);
     color:#f3e5f5;
     border:1px solid #9575cd;
