@@ -2964,10 +2964,11 @@ images: {
 
 // =========================
 // 属性名の変更に合わせて、保存データを書き換える
-// （ブラッド → 血、ゴースト → 霊）
+// （ブラッド → 血、ゴースト → 霊、ブラッドZ → 血Z、ゴーストZ → 霊Z）
 // =========================
 (function migrateAttributeNames() {
     const renamed = { "ブラッド": "血", "ゴースト": "霊" };
+    const renamedItems = { "ブラッドZ": "血Z", "ゴーストZ": "霊Z" };
 
     function fix(key, update) {
         try {
@@ -2992,12 +2993,46 @@ images: {
         return false;
     });
 
-    // ランダム生成履歴のテラスタイプ
+    // ランダム生成履歴のテラスタイプ・持ち物
     fix("randomGenerateHistory", entry => {
+        let changed = false;
         if (entry.build && renamed[entry.build.teraType]) {
             entry.build.teraType = renamed[entry.build.teraType];
+            changed = true;
+        }
+        if (entry.build && renamedItems[entry.build.item]) {
+            entry.build.item = renamedItems[entry.build.item];
+            changed = true;
+        }
+        return changed;
+    });
+
+    // BOXの持ち物
+    fix("box", entry => {
+        if (renamedItems[entry.item]) {
+            entry.item = renamedItems[entry.item];
             return true;
         }
         return false;
     });
+
+    // 構築に保存されている持ち物
+    const partyCount = Number(localStorage.getItem("partyCount")) || 10;
+
+    for (let i = 1; i <= partyCount; i++) {
+        try {
+            const party = JSON.parse(localStorage.getItem(`party${i}`) || "null");
+            if (!party || !Array.isArray(party.members)) continue;
+            let changed = false;
+            party.members.forEach(member => {
+                if (member && renamedItems[member.item]) {
+                    member.item = renamedItems[member.item];
+                    changed = true;
+                }
+            });
+            if (changed) localStorage.setItem(`party${i}`, JSON.stringify(party));
+        } catch (error) {
+            // 読み込めない場合は何もしない
+        }
+    }
 })();
