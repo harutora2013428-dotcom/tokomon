@@ -66,13 +66,13 @@ function getCurrentFormData(side) {
 function getEffectiveMoveType(move) {
     if (!move) return [];
 
-  // 第零式・神撃：新月形態ではゴースト属性
+  // 第零式・神撃：新月形態では霊属性
 if (move.name === "第零式・神撃") {
     const form = getCurrentFormData(attacker);
     const formName = form.name || attacker.character.name;
 
     if (formName.includes("新月")) {
-        return ["ゴースト"];
+        return ["霊"];
     }
 }
 
@@ -1907,12 +1907,12 @@ if(
 addModifier("テクニシャン", 1.5);
 }
 
-      // 赫虹剣：虹・ブラッド属性の技威力1.1倍
+      // 赫虹剣：虹・血属性の技威力1.1倍
 if (
     selectedAttackAbility?.name === "赫虹剣" &&
     (
         moveType.includes("虹") ||
-        moveType.includes("ブラッド")
+        moveType.includes("血")
     )
 ) {
     power *= 1.1;
@@ -2316,7 +2316,7 @@ if (selectedMove.name === "シャドウカルネージ") {
 
 // デスオーラ
 if (
-    moveType.includes("ブラッド") &&
+    moveType.includes("血") &&
     document.getElementById("deathAura").checked
 ){
     hitDamage *= 1.33;
@@ -2438,10 +2438,10 @@ if (
     addModifier("七色光衣・終（虹）", 2.5);
 }
 
-// 七色光衣・終（血）：ブラッド技の威力2.5倍
+// 七色光衣・終（血）：血技の威力2.5倍
 if (
     document.getElementById("bloodClothingEnd").checked &&
-    moveType.includes("ブラッド")
+    moveType.includes("血")
 ) {
     hitDamage *= 2.5;
     addModifier("七色光衣・終（血）", 2.5);
@@ -2643,7 +2643,7 @@ if (
 if (
     selectedDefenseAbility?.name === "オメガストーン" &&
     selectedMove.type?.some(type =>
-        ["聖", "ブラッド", "ゴースト"].includes(type)
+        ["聖", "血", "霊"].includes(type)
     )
 ) {
     hitDamage *= 0.5;
@@ -3604,10 +3604,10 @@ const teraTypes = [
     "雷",
     "水",
     "風",
-    "ブラッド",
+    "血",
     "月",
     "氷",
-    "ゴースト",
+    "霊",
     "聖",
     "闇",
     "鋼",

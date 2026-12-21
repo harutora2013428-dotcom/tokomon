@@ -221,9 +221,9 @@ kana:"ぶらっどぜっと",
 type:"共通",
 category:"Zクリスタル",
 condition:{
-    zType:"ブラッド"
+    zType:"血"
 },
-effect:"ブラッド属性の技をZ技に変化させる。"
+effect:"血属性の技をZ技に変化させる。"
 },
 
 {
@@ -257,9 +257,9 @@ kana:"ごーすとぜっと",
 type:"共通",
 category:"Zクリスタル",
 condition:{
-    zType:"ゴースト"
+    zType:"霊"
 },
-effect:"ゴースト属性の技をZ技に変化させる。"
+effect:"霊属性の技をZ技に変化させる。"
 },
 
 {
