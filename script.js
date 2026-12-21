@@ -2380,6 +2380,7 @@ function renderRandomBuild(build) {
     }
 
     displayedRandomBuild = build;
+    saveRandomState();
 
     const points = build.trainingPoints || {};
     const ability = abilities.find(a => a.name === build.ability);
@@ -2404,13 +2405,13 @@ function renderRandomBuild(build) {
         if (!move) return "";
 
         return `
-            <div class="rg-move">
+            <a class="rg-move" href="move.html?id=${encodeURIComponent(move.id)}">
                 <div class="rg-move-tags">
                     ${createTypeBadges(move.type)}
                     <span class="rg-move-category">${escapeRandomText(move.category)}</span>
                 </div>
                 <div class="rg-move-name">${escapeRandomText(move.name)}</div>
-            </div>
+            </a>
         `;
     }).join("");
 
@@ -2551,6 +2552,35 @@ function saveRandomHistory(builds) {
     history.splice(RANDOM_HISTORY_MAX);
 
     localStorage.setItem(randomHistoryKey, JSON.stringify(history));
+}
+
+// 今の結果を覚えておく（技のページから戻ったときに同じ結果を表示するため）
+const randomStateKey = "randomGenerateCurrent";
+
+function saveRandomState() {
+    try {
+        sessionStorage.setItem(randomStateKey, JSON.stringify({
+            builds: currentRandomBuilds,
+            index: currentRandomBuilds.indexOf(displayedRandomBuild)
+        }));
+    } catch (error) {
+        // 保存できなくても表示は続ける
+    }
+}
+
+function restoreRandomState() {
+    try {
+        const state = JSON.parse(sessionStorage.getItem(randomStateKey) || "null");
+        if (!state || !Array.isArray(state.builds) || state.builds.length === 0) {
+            return false;
+        }
+        currentRandomBuilds = state.builds;
+        renderRandomStrip();
+        renderRandomBuild(currentRandomBuilds[state.index] || currentRandomBuilds[0]);
+        return true;
+    } catch (error) {
+        return false;
+    }
 }
 
 // 生成（1回・10連）
@@ -2742,6 +2772,9 @@ if (addBoxButton) {
 }
 
 // サイトを開いたときに1体生成しておく（履歴には残さない）
-generateRandom(1, false);
+// 技のページなどから戻ってきたときは、さっきの結果をそのまま表示する
+if (!restoreRandomState()) {
+    generateRandom(1, false);
+}
 
 } // ランダム生成ここまで

@@ -4619,11 +4619,19 @@ body:has(.party-header) .party-header .back-button {
 
 /* 技 */
 .rg-move {
+    display: block;
     padding: 6px 8px;
     margin-bottom: 5px;
     border: 1px solid #ddd;
     border-radius: 9px;
     background: #fafafa;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.rg-move:active {
+    background: #eef3f8;
 }
 
 .rg-move:last-child {
